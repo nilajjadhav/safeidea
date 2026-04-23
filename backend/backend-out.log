@@ -1,0 +1,10 @@
+
+> saferoads-india-backend@1.0.0 dev
+> node --watch src/server.js
+
+Restarting 'src/server.js'
+SafeRoads backend listening on port 5000
+MongoDB connected: mongodb://127.0.0.1:27017
+Restarting 'src/server.js'
+SafeRoads backend listening on port 5000
+MongoDB connected: mongodb://127.0.0.1:27017

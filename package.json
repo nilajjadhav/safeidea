@@ -1,0 +1,14 @@
+{
+  "name": "saferoads-india",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm.cmd install && npm.cmd --prefix backend install && npm.cmd --prefix frontend install",
+    "dev": "concurrently \"npm.cmd --prefix backend run dev\" \"npm.cmd --prefix frontend run dev\"",
+    "build": "npm.cmd --prefix frontend run build",
+    "test": "npm.cmd --prefix backend test && npm.cmd --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

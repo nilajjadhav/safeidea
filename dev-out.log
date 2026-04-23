@@ -1,0 +1,4 @@
+
+> saferoads-india@1.0.0 dev
+> concurrently "npm.cmd --prefix backend run dev" "npm.cmd --prefix frontend run dev"
+
