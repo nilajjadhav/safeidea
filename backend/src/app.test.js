@@ -39,6 +39,26 @@ async function run() {
     assert.equal(filteredResponse.status, 200);
     assert.equal(filteredResponse.body.length, 1);
 
+    const accidentReportResponse = await request(app).post("/api/reports").field({
+      name: "Imran",
+      phone: "9988776655",
+      email: "imran@example.com",
+      issueType: "Accident Report",
+      description: "Two vehicles collided near the flyover and debris is blocking one lane.",
+      latitude: "19.0760",
+      longitude: "72.8777"
+    });
+
+    assert.equal(accidentReportResponse.status, 201);
+    assert.equal(accidentReportResponse.body.issueType, "Accident Report");
+
+    const accidentFilterResponse = await request(app).get("/api/reports").query({
+      issueType: "Accident Report",
+      status: "Open"
+    });
+    assert.equal(accidentFilterResponse.status, 200);
+    assert.equal(accidentFilterResponse.body.length, 1);
+
     const volunteerResponse = await request(app).post("/api/volunteers").send({
       name: "Rohan Singh",
       phone: "9123456780",

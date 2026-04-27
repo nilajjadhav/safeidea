@@ -1,14 +1,5 @@
 import { useEffect, useState } from "react";
-
-const issueTypes = [
-  "Pothole",
-  "Road Crack",
-  "Waterlogging",
-  "Broken Divider",
-  "Faded Marking",
-  "Accident Risk",
-  "Other"
-];
+import { issueTypes } from "../constants/issueTypes";
 
 const initialForm = {
   name: "",

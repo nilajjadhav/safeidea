@@ -7,16 +7,7 @@ import MapSection from "./components/MapSection";
 import ReportForm from "./components/ReportForm";
 import FilterBar from "./components/FilterBar";
 import VolunteerSection from "./components/VolunteerSection";
-
-const issueTypes = [
-  "Pothole",
-  "Road Crack",
-  "Waterlogging",
-  "Broken Divider",
-  "Faded Marking",
-  "Accident Risk",
-  "Other"
-];
+import { issueTypes } from "./constants/issueTypes";
 
 function getCurrentPosition() {
   return new Promise((resolve, reject) => {
