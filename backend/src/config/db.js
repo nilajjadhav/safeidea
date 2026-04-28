@@ -1,40 +1,21 @@
 import mongoose from "mongoose";
-import { MongoMemoryServer } from "mongodb-memory-server";
-
-let memoryServer;
 
 export async function connectDatabase() {
   const mongoUri = process.env.MONGODB_URI;
-  const uri = mongoUri || (await startMemoryMongo());
+  if (!mongoUri) {
+    throw new Error("MONGODB_URI is missing in environment variables.");
+  }
+
+  console.log("Using Mongo URI:", process.env.MONGODB_URI);
 
   mongoose.set("strictQuery", true);
-  await mongoose.connect(uri, {
+  await mongoose.connect(mongoUri, {
     dbName: process.env.MONGODB_DB || "saferoads_india"
   });
 
-  return {
-    uri,
-    usingMemoryServer: !mongoUri
-  };
-}
-
-async function startMemoryMongo() {
-  if (!memoryServer) {
-    memoryServer = await MongoMemoryServer.create({
-      instance: {
-        dbName: "saferoads_india"
-      }
-    });
-  }
-
-  return memoryServer.getUri();
+  console.log("MongoDB connected successfully");
 }
 
 export async function disconnectDatabase() {
   await mongoose.disconnect();
-
-  if (memoryServer) {
-    await memoryServer.stop();
-    memoryServer = undefined;
-  }
 }
